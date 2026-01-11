@@ -7,12 +7,14 @@ Complete installation and configuration guide for the solar battery optimization
 ## 📋 Prerequisites
 
 ### System Requirements
+
 - **Operating System**: Windows 10/11, macOS, Linux
 - **Python**: 3.8 or higher (tested on 3.12)
 - **RAM**: 4 GB minimum, 8 GB recommended
 - **Storage**: 500 MB for dependencies + data
 
 ### Required Software
+
 - Python 3.8+ with pip
 - Git (optional, for cloning)
 - Web browser (Chrome, Firefox, Edge, Safari)
@@ -145,6 +147,7 @@ mpc:
 ### 3. Runtime Configuration (Sidebar)
 
 All parameters adjustable in the Streamlit sidebar:
+
 - Battery capacity, power, efficiency
 - Grid pricing (flat/time-of-use)
 - MPC horizon and costs
@@ -213,6 +216,7 @@ python test_run.py
 #### Data Processing
 
 The app automatically:
+
 - Detects residential households with both PV and load data
 - Prioritizes DE_KN_residential6 (best pairing: 21,521 hours)
 - Converts cumulative meter readings to hourly differences
@@ -231,6 +235,7 @@ timestamp,solar_kwh,load_kwh
 ```
 
 **Requirements:**
+
 - Hourly timestamps (or will be resampled)
 - `solar_kwh`: Solar generation per hour
 - `load_kwh`: Load consumption per hour
@@ -244,11 +249,13 @@ timestamp,solar_kwh,load_kwh
 ### Issue 1: NumPy 2.x Compatibility Error
 
 **Error:**
+
 ```
 ImportError: numpy.core.multiarray failed to import
 ```
 
 **Solution:**
+
 ```bash
 pip uninstall numpy
 pip install "numpy<2.0"
@@ -261,11 +268,13 @@ pip install "numpy<2.0"
 ### Issue 2: CVXPY Solver Not Found
 
 **Error:**
+
 ```
 cvxpy.error.SolverError: The solver ECOS is not installed.
 ```
 
 **Solution:**
+
 ```bash
 pip install cvxpy[OSQP,SCS,CLARABEL]
 # or
@@ -279,11 +288,13 @@ pip install qpsolvers[open_source_solvers]
 ### Issue 3: Data Upload Error - "Series is ambiguous"
 
 **Error:**
+
 ```
 ValueError: The truth value of a Series is ambiguous
 ```
 
 **Solution:** Fixed in latest version. If persists:
+
 - Ensure CSV has unique column names
 - Check for duplicate timestamp entries
 - Update to latest code version
@@ -304,6 +315,7 @@ ValueError: The truth value of a Series is ambiguous
 4. **Data limit too small:** Increase "Limit hours" slider beyond empty data range
 
 **Verification:**
+
 ```python
 # Debug script already provided: debug_load.py
 python debug_load.py
@@ -318,10 +330,12 @@ python debug_load.py
 **Solutions:**
 
 1. **Reduce horizon:**
+
    - Sidebar: Set "Forecast Horizon" to 12-18 hours
    - Default 24h is optimal balance
 
 2. **Limit data:**
+
    - Sidebar: Set "Limit hours" to 168 (1 week)
    - Don't use full 38K hours for testing
 
@@ -330,6 +344,7 @@ python debug_load.py
    - Warnings "Solution may be inaccurate" are normal
 
 **Expected Performance:**
+
 - 168 hours @ 24h horizon: 3-5 seconds
 - 720 hours @ 24h horizon: 15-20 seconds
 - 8760 hours @ 24h horizon: 3-5 minutes
@@ -339,6 +354,7 @@ python debug_load.py
 ### Issue 6: FutureWarning - 'H' deprecated
 
 **Warning:**
+
 ```
 FutureWarning: 'H' is deprecated and will be removed in a future version, please use 'h' instead.
 ```
@@ -346,6 +362,7 @@ FutureWarning: 'H' is deprecated and will be removed in a future version, please
 **Status:** Cosmetic warning, doesn't affect functionality
 
 **Fix (optional):**
+
 - Will be addressed in pandas 3.0 update
 - Change `freq='H'` to `freq='h'` in viz.py and data_loader.py
 
@@ -354,6 +371,7 @@ FutureWarning: 'H' is deprecated and will be removed in a future version, please
 ### Issue 7: Streamlit CORS Warning
 
 **Warning:**
+
 ```
 Warning: the config option 'server.enableCORS=false' is not compatible with 'server.enableXsrfProtection=true'
 ```
@@ -367,11 +385,13 @@ Warning: the config option 'server.enableCORS=false' is not compatible with 'ser
 ### Issue 8: Port Already in Use
 
 **Error:**
+
 ```
 OSError: [Errno 48] Address already in use
 ```
 
 **Solution:**
+
 ```bash
 # Find process using port 8501
 # Windows:
@@ -403,17 +423,20 @@ streamlit run app.py --server.port 8502
 ### Expected First Run
 
 1. **Data Preview Tab:**
+
    - 24 hours of synthetic data (Clear weather, 1 day default)
    - Solar peaks around 6-8 kW during midday
    - Load varies 0.5-3 kW
 
 2. **Rule-Based Tab:**
+
    - Battery charges during solar peak
    - Discharges during evening load
    - SOC oscillates between 10-90%
    - Metrics show ~55% grid dependence
 
 3. **MPC Tab:**
+
    - Similar pattern but optimized timing
    - Higher battery utilization
    - Strategic grid import during low prices
@@ -478,6 +501,7 @@ Access from other devices: `http://<your-ip>:8501`
 ## 🆘 Getting Help
 
 ### Common Issues
+
 - Check this guide's Troubleshooting section
 - Review error messages carefully
 - Ensure all dependencies installed correctly
