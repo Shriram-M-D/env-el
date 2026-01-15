@@ -1,0 +1,78 @@
+battery:
+  capacity_kwh: 10
+  max_power_kw: 5
+  eff_charge: 0.95
+  eff_discharge: 0.95
+  soc_min: 0.1
+  soc_max: 0.9
+  soc_optimal_min: 0.2
+  soc_optimal_max: 0.8
+  initial_soc: 0.5
+  degradation_cost_per_cycle: 0.01
+  
+  # Battery economics (for ROI calculations)
+  cost_inr: 60000  # Cost of 10kWh battery in INR
+  warranty_cycles: 4000  # Typical Li-ion warranty cycles
+  expected_life_years: 10  # Expected lifespan
+
+grid:
+  # Indian electricity pricing (fixed rate - ₹6.50/kWh ≈ $0.077 USD)
+  # Based on 2025 average residential rates
+  base_price_inr: 6.50
+  base_price: 0.077  # USD equivalent (₹6.50 at ~84 INR/USD)
+  
+  # Feed-in tariff for solar export (typically 2-3 Rs in India)
+  export_price_inr: 2.50
+  export_price: 0.030  # USD equivalent
+  
+  tou_enabled: false
+  tou_prices:
+    off_peak: 0.05
+    base: 0.077
+    peak: 0.12
+  tou_schedule:
+    off_peak: [0, 1, 2, 3, 4, 5, 6, 22, 23]
+    peak: [7, 8, 9, 17, 18, 19, 20, 21]
+    base: [10, 11, 12, 13, 14, 15, 16]
+
+simulation:
+  timestep_hours: 1
+  forecast_horizon: 24
+  n_days: 30  # 30 days for meaningful ROI comparison
+
+solar:
+  peak_power_kw: 12
+  daily_total_kwh_min: 20
+  daily_total_kwh_max: 40
+  peak_hours: [10, 11, 12, 13, 14]
+  
+  # India-specific: Rooftop solar cost for ROI
+  cost_per_kw_inr: 45000  # ₹45,000 per kW installed
+
+load:
+  peak_power_kw: 5
+  daily_total_kwh_min: 25
+  daily_total_kwh_max: 35
+  morning_peak_hours: [7, 8, 9]
+  evening_peak_hours: [18, 19, 20, 21, 22]
+
+# India-specific settings for power outage handling and battery health
+india:
+  # Power outage simulation (common in India)
+  outage_enabled: true
+  outage_hours: [14, 15]  # 2 PM - 4 PM (common load shedding hours)
+  outage_random: false
+  outage_probability: 0.05
+  outage_min_duration: 1
+  outage_max_duration: 4
+  
+  # Emergency reserve: minimum SOC to maintain before outages
+  emergency_reserve_soc: 0.30  # 30% reserve
+  
+  # Battery health optimization (important for ROI)
+  battery_health_mode: true
+  
+  # Currency settings
+  currency: "INR"
+  currency_symbol: "₹"
+  usd_to_inr: 84.0
